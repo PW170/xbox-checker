@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xbox Code Tool</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="bg-layer">
+  {{if .HasBackground}}
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="/assets/background.mp4" type="video/mp4">
+  </video>
+  {{end}}
+  <div class="bg-overlay"></div>
+</div>
+
+<div class="app">
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        {{if .HasLogo}}
+        <img src="/assets/logo.png" alt="Logo" class="logo-img">
+        {{else}}
+        <div class="logo-icon">🎮</div>
+        {{end}}
+        <h1>Xbox Code Tool</h1>
+      </div>
+      <span class="status-badge" id="statusBadge">Idle</span>
+    </div>
+    <div class="header-actions">
+      <label class="btn btn-ghost" for="bgUpload">Background</label>
+      <input type="file" id="bgUpload" accept="video/mp4" hidden onchange="uploadAsset(this, 'background.mp4')">
+      <label class="btn btn-ghost" for="logoUpload">Logo</label>
+      <input type="file" id="logoUpload" accept="image/png" hidden onchange="uploadAsset(this, 'logo.png')">
+      <a href="https://github.com/anomalyco/opencode" target="_blank" class="btn btn-ghost">Help</a>
+    </div>
+  </header>
+
+  <div class="stats-row" id="statsRow">
+    <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-label">Accounts</div><div class="stat-value" id="statAccounts">0</div></div>
+    <div class="stat-card"><div class="stat-icon">🍪</div><div class="stat-label">Cookie Files</div><div class="stat-value" id="statCookies">0</div></div>
+    <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-label">Codes</div><div class="stat-value" id="statCodes">0</div></div>
+    <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-label">Found</div><div class="stat-value" id="statFound">—</div></div>
+  </div>
+
+  <div class="controls-card">
+    <div class="control-row">
+      <div class="control-group">
+        <label>Threads</label>
+        <input type="range" id="threads" min="1" max="50" value="20" oninput="this.nextElementSibling.textContent=this.value">
+        <span>20</span>
+      </div>
+      <div class="control-group">
+        <label>Min Delay</label>
+        <input type="range" id="minDelay" min="0.1" max="3" step="0.1" value="0.3" oninput="this.nextElementSibling.textContent=this.value+'s'">
+        <span>0.3s</span>
+      </div>
+      <div class="control-group">
+        <label>Max Delay</label>
+        <input type="range" id="maxDelay" min="0.1" max="5" step="0.1" value="0.8" oninput="this.nextElementSibling.textContent=this.value+'s'">
+        <span>0.8s</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnRun" onclick="startRun()">▶ Start</button>
+      <button class="btn btn-danger" id="btnStop" onclick="stopRun()" disabled>■ Stop</button>
+    </div>
+  </div>
+
+  <div class="files-card">
+    <div class="files-title">Files</div>
+    <div class="files-grid" id="filesGrid">
+      <div class="file-slot" data-type="acc">
+        <div class="file-icon">📄</div>
+        <div class="file-name">acc.txt</div>
+        <div class="file-status" id="fileAcc">—</div>
+        <label class="btn btn-small">Upload<input type="file" hidden onchange="uploadFile(this, 'acc')"></label>
+      </div>
+      <div class="file-slot" data-type="codes">
+        <div class="file-icon">📄</div>
+        <div class="file-name">codes.txt</div>
+        <div class="file-status" id="fileCodes">—</div>
+        <label class="btn btn-small">Upload<input type="file" hidden onchange="uploadFile(this, 'codes')"></label>
+      </div>
+      <div class="file-slot" data-type="proxies">
+        <div class="file-icon">📄</div>
+        <div class="file-name">proxies.txt</div>
+        <div class="file-status" id="fileProxies">—</div>
+        <label class="btn btn-small">Upload<input type="file" hidden onchange="uploadFile(this, 'proxies')"></label>
+      </div>
+      <div class="file-slot" data-type="cookie">
+        <div class="file-icon">🍪</div>
+        <div class="file-name">Cookie Files</div>
+        <div class="file-status" id="fileCookies">0 files</div>
+        <label class="btn btn-small">Upload<input type="file" hidden multiple onchange="uploadCookie(this)"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="log-card" id="logCard">
+    <div class="log-header">
+      <span>Log</span>
+      <button class="btn btn-ghost btn-small" onclick="clearLog()">Clear</button>
+    </div>
+    <div class="log-output" id="logOutput"></div>
+  </div>
+
+  <div class="results-card" id="resultsCard" style="display:none">
+    <div class="results-header">
+      <span>Results</span>
+      <button class="btn btn-ghost btn-small" onclick="downloadResults()">Download</button>
+    </div>
+    <div class="results-body" id="resultsBody"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span>Xbox Code Tool &mdash; Dashboard</span>
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
